@@ -7,14 +7,19 @@ export class domManipulator {
     }
 
     // sets object position
-    setPosition (x=0, y=0) {
-        this.domObject.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    setPosition (posX='0px', posY='0px') {
+        this.domObject.style.transform = `translate3d(${posX}, ${posY}, 0)`;
     }
 
     // sets object sprite
-    setSprite (imgUrl, posX='0px', posY='0px') {
+    setSprite (imgUrl, posX='0px', posY='0px', height='32px', width='32px') {
         this.domObject.style.backgroundImage    = `url(${ imgUrl })`;
         this.domObject.style.backgroundPosition = `${ posX } ${ posY }`;
+        this.domObject.style.backgroundRepeat   = 'no-repeat';
+
+        // assigns height & width for background images
+        this.domObject.style.height = height;
+        this.domObject.style.width  = width;
     }
 
 
@@ -24,7 +29,7 @@ export class domManipulator {
 
         // class & id handling
         if (id) { childElement.id = id; }
-        if (classes.length) { childElement.classList.add(...classArr); }
+        if (classArr.length) { childElement.classList.add(...classArr); }
 
         this.domObject.appendChild(childElement);
 
@@ -41,6 +46,6 @@ export class domManipulator {
 
     // clears the object HTML
     clearObject () {
-        this.domObject.innerHTML = '';
+        this.domObject.replaceChildren();
     }
 }
