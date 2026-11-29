@@ -5,6 +5,4 @@ export class Entity {
         this.id       = id;
         this.classArr = classArr;
     }
-
-    setH
 }
