@@ -28,4 +28,13 @@ export class Entity {
             this.manipulator.setPosition(this.posX, this.posY);
         }
     }
+
+    // destroys the entity object
+    destroy() {
+        if (this.manipulator && this.manipulator.domObject) {
+            this.manipulator.domObject.remove();
+        }
+
+        this.manipulator = null;
+    }
 }
