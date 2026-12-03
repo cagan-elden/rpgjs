@@ -1,15 +1,31 @@
 import { domManipulator } from './tools/domManipulator.js';
 
 export class Entity {
-    constructor (id, classArr) {
+    constructor (id, classArr, posX, posY) {
         this.id       = id;
         this.classArr = classArr;
+
+        // dom handling
+        this.manipulator = null;
+
+        // coordinates
+        this.posX = posX;
+        this.posY = posY;
     }
 
     // creates new entities
-    spawn(parentObject) {
-        let entityObject = parentObject.createChild('div', this.id, this.classArr);
+    spawn(parentElement) {
+        let entityElement = parentElement.createChild('div', this.id, this.classArr);
+        this.manipulator = new domManipulator(entityElement);
+    }
 
-        return entityObject;
+    // sets entity position
+    setPosition(posX, posY) {
+        this.posX = posX;
+        this.posY = posY;
+
+        if (this.manipulator) {
+            this.manipulator.setPosition(this.posX, this.posY);
+        }
     }
 }
