@@ -19,6 +19,15 @@ export class Entity {
         this.manipulator = new domManipulator(entityElement);
     }
 
+    // destroys the entity object
+    destroy() {
+        if (this.manipulator && this.manipulator.domObject) {
+            this.manipulator.domObject.remove();
+        }
+
+        this.manipulator = null;
+    }
+
     // sets sprites
     setSprite(imgUrl, posX='0px', posY='0px', height='32px', width='32px') {
         this.manipulator.setSprite(imgUrl, posX, posY, height, width);
@@ -32,14 +41,5 @@ export class Entity {
         if (this.manipulator) {
             this.manipulator.setPosition(this.posX, this.posY);
         }
-    }
-
-    // destroys the entity object
-    destroy() {
-        if (this.manipulator && this.manipulator.domObject) {
-            this.manipulator.domObject.remove();
-        }
-
-        this.manipulator = null;
     }
 }
