@@ -4,7 +4,6 @@ import { Entity } from "./entity";
 
 export class EntityManager {
     constructor (scene) {
-        this.classArr  = classArr;
         this.entityMap = new Map();
     }
 
@@ -14,6 +13,13 @@ export class EntityManager {
         const entity = new Entity(id, this.classArr, posX, posY);
 
         this.entityMap.set(id, entity);
+
+        return entity;
+    }
+
+    // searches entities by id's
+    getEntity(id) {
+        const entity = this.entityMap.get(id) ?? null;
 
         return entity;
     }
