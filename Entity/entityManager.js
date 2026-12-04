@@ -17,10 +17,15 @@ export class EntityManager {
         return entity;
     }
 
-    // searches entities by id's
-    getEntity(id) {
+    // returns entity by id's
+    fetchEntity(id) {
         const entity = this.entityMap.get(id) ?? null;
 
         return entity;
+    }
+
+    // returns all entities
+    fetchAllEntity() {
+        return this.entityMap;
     }
 }
