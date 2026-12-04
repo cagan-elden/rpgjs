@@ -19,6 +19,11 @@ export class Entity {
         this.manipulator = new domManipulator(entityElement);
     }
 
+    // sets sprites
+    setSprite(imgUrl, posX='0px', posY='0px', height='32px', width='32px') {
+        this.manipulator.setSprite(imgUrl, posX, posY, height, width);
+    }
+
     // sets entity position
     setPosition(posX, posY) {
         this.posX = posX;
