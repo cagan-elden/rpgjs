@@ -1,4 +1,4 @@
-import { domManipulator } from './tools/domManipulator.js';
+import { domManipulator } from "../adapters/domManipulator";
 
 export class Entity {
     constructor (id, classArr, posX, posY) {
