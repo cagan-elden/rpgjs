@@ -7,13 +7,25 @@ export class EntityManager {
     }
 
     // spawns entities
-    spawnEntity(posX, posY) {
+    spawnEntity(posX, posY, classArr) {
         const id     = uniqueKeyGenerator.generateUniqueKey();
-        const entity = new Entity(id, this.classArr, posX, posY);
+        const entity = new Entity(id, classArr, posX, posY);
 
         this.entityMap.set(id, entity);
 
         return entity;
+    }
+
+    // destroys the entity
+    destroyEntity(id) {
+        const entity = this.entityMap.get(id);
+
+        if (!entity) { return false; }
+
+        entity.destroy();
+        this.entityMap.delete(id);
+
+        return true;
     }
 
     // returns entity by id's
