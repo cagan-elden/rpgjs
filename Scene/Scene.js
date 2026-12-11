@@ -3,32 +3,22 @@ import { domManipulator } from "../adapters/domManipulator";
 export class Scene {
     constructor(sceneId, bgImg, gridSize) {
         this.sceneId = sceneId;
-
-        // visual attributes
-        this.bgImg = bgImg;
-
-        // this means how many pixels does a grid take, for instance 32x32
-        this.gridSize = gridSize;
-
-        // stores grids & if they have collision or not
-        this.gridCoordinates = new Map();
-
-        // dom manipulator
-        this.manipulator = null;
+        this.bgImg = bgImg; // visual attributes
+        this.gridSize = gridSize; // this means how many pixels does a grid take, for instance 32x32
+        this.gridCoordinates = new Map(); // stores grids & if they have collision or not
+        this.manipulator = null; // dom manipulator
     }
 
     // initializes the scene
-    init(domObject, width, height) {
-        this.manipulator = new domManipulator(domObject);
+    init(domContainer, width, height) {
+        this.manipulator = new domManipulator(domContainer);
 
         this.canvas = this.manipulator.createChild('canvas');
 
-        this.canvas.width  = width;
         this.canvas.height = height;
+        this.canvas.width  = width;
 
         this.context = this.canvas.getContext('2d');
-
-        this.rendBackground();
     }
 
     /*
