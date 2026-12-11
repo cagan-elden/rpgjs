@@ -31,32 +31,64 @@ export class Scene {
         this.rendBackground();
     }
 
-    // finds collision by transparency
-    findCollision() {
-        let pixel = null;
+    /*
+        This function detects collision by transparency.
 
-        let transparencyCount = 0;
+        grid >= 50% transparent -> sets collisionFlag=true
+        grid <  50% transparent -> sets collisionFlag=false
+
+        I may add parameters in the future for detection by RGB values
+    */
+    detectCollision() {
+        let collisionFlag = false;
+
+        // pixel info
+        let pixel = null;
+        let alpha;
+
+        // grid variables
+        let gridLimX, gridLimY;
+        let gridStartX, gridStartY;
+
+        let gridTransparentCount;
         let gridInfo = {};
 
-        let gridCount = 0;
+        let gridNumY = this.canvas.height / this.gridSize;
+        let gridNumX = this.canvas.width / this.gridSize;
 
-        for (let ptrY=gridCount * (this.gridSize+1); ptrY < gridCount * this.gridSize + gridSize; ptrY++) {
-            for (let ptrX=0 * (this.gridSize+1); ptrX < gridCount * this.gridSize + gridSize; ptrX++) {
-                pixel = this.context.getImageData(ptrX, ptrY, 1, 1);
-                alpha = pixel.data[3] / 255;
+        // scaling through the grids
+        for (let ptrGridY=0; ptrGridY < gridNumY; ptrGridY++) {
+            for (let ptrGridX=0; ptrGridX < gridNumX; ptrGridX++) {
 
-                if (alpha === 0) { transparencyCount++; }
+                gridTransparentCount = 0;
 
-                if (ptrX === this.gridSize - 1 && ptrY === this.gridSize - 1) {
-                    // I made it to decide if a grid shall have collision or not if it more than half of it is transparent or not
-                    if (transparencyCount >= (this.gridSize * this.gridSize) / 2) { gridInfo = {'x': ptrX, 'y': ptrY, 'collision': true} }
-                    else { gridInfo = {'x': ptrX, 'y': ptrY, 'collision': false} }
+                // grid start & limit calculations
+                gridStartX = ptrGridX * this.gridSize;
+                gridStartY = ptrGridY * this.gridSize;
 
-                    this.gridCoordinates.set(`${ptrX}x${ptrY}`, gridInfo);
+                gridLimX = (ptrGridX+1) * this.gridSize;
+                gridLimY = (ptrGridY+1) * this.gridSize;
 
-                    transparencyCount = 0;
-                    gridCount++;
+                // scaling through pixels located in grids
+                for (let ptrY = gridStartY; ptrY < gridLimY; ptrY++) {
+                    for (let ptrX = gridStartX; ptrX < gridLimX; ptrX++) {
+                        pixel = this.context.getImageData(ptrX, ptrY, 1, 1);
+                        alpha = pixel.data[3] / 255;
+
+                        if (alpha === 0) { gridTransparentCount++; }
+                    }
                 }
+
+                // inserting grid data
+                collisionFlag = (gridTransparentCount >= ((this.gridSize * this.gridSize) / 2));
+
+                gridInfo = {
+                    'x': ptrGridX,
+                    'y': ptrGridY,
+                    'collision': collisionFlag
+                };
+
+                this.gridCoordinates.set(`${ptrGridX}x${ptrGridY}`, gridInfo);
             }
         }
     }
