@@ -1,5 +1,6 @@
 import { domManipulator } from "../adapters/domManipulator";
 import { TileMap } from "../map/tileMap";
+import { Collision } from "../Physics/Collision";
 
 export class Scene {
     constructor(sceneId, bgImg, tileSize) {
@@ -57,10 +58,13 @@ export class Scene {
 
         for (let ptrTileY=0; ptrTileY < tileNumY; ptrTileY++) {
             for (let ptrTileX=0; ptrTileX < tileNumX; ptrTileX++) {
-                this.tileMap.setTile(ptrTileX, ptrTileY, 'scene');
+
+                const collisionFlag = this.setCollision(ptrTileX, ptrTileY);
+                this.tileMap.setTile(ptrTileX, ptrTileY, 'scene', collisionFlag);
+                
             }
         }
-        
+
     }
     
     /*
