@@ -19,6 +19,22 @@ export class Scene {
         this.canvas.width  = width;
 
         this.context = this.canvas.getContext('2d');
+
+        // sets the background image to canvas for context
+        const initImg = this.setBgImg();
+
+        initImg.onload = () => {
+            this.context.drawImage(initImg, 0, 0, width, height);
+            this.detectCollision();
+        }
+    }
+
+    // creates an Image object
+    setBgImg() {
+        const img = new Image();
+        img.src = this.bgImg;
+
+        return img;
     }
 
     /*
